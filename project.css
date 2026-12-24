@@ -4,14 +4,10 @@
     overflow-x: auto;
 }
 
-.description img, .description svg {
+.description img {
     display: block;
     max-width: 100%;
     height: auto;
-}
-
-.description svg {
-    width: 560px;
 }
 
 th, td {
