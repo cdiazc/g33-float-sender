@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>g33 water level sender - carlosdiazcanovas.net</title>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<!--
+     No frameworks, no scripts, no build step. Open it in any browser.
+-->
+<div class="content">
+
+<div class="center header">
+G33 sender
+</div>
+
+<hr>
+
+<div class="center links">
+<a href="https://carlosdiazcanovas.net/index.html">Home</a>&nbsp;
+<a href="https://carlosdiazcanovas.net/projects.html">Projects</a>&nbsp;
+<a href="https://carlosdiazcanovas.net/career.html">Career</a>&nbsp;
+<a href="https://carlosdiazcanovas.net/about.html">About me</a>&nbsp;
+<a href="https://carlosdiazcanovas.net/links.html">Links</a>
+</div>
+
+<hr>
+
+<div class="description">
+
+<p class="header-alt">Water level sender adapter for a VW T4 California Exclusive</p>
+<p>The fresh water gauge of the VW T4 California Exclusive reads a sender inside the tank, called G33. Water gets into it, the board inside corrodes and the panel starts to lie. New ones are expensive.</p>
+<p>This is a small board that lets a generic sender with 3 floats take its place. Three resistors, four terminal blocks, no electronics to program. The Westfalia panel should see the same resistances as with the original.</p>
+<p>Status: work in progress. The board is designed, the connector is still being sorted out.</p>
+
+<p class="header-alt">How it works</p>
+<p>Each float closes a reed switch when the water lifts it. Each switch adds a resistor in parallel between two wires, W (white) and M (brown, ground). The more water, the lower the resistance.</p>
+<pre class="wide">
+W (white) o--+---------+---------+---------+
+             |         |         |         |
+             |        [A]       [B]       [C]   reed switches
+             |         |         |         |
+            [R1]      [R2]      [R3]       |
+            6K2       2K2       1K2        |
+             |         |         |         |
+M (brown) o--+---------+---------+---------+
+
+           always     1/3       2/3       full
+</pre>
+<div class="wide">
+<table>
+<tr><th>Water</th><th>Switches closed</th><th>Resistance W to M</th></tr>
+<tr><td>Empty</td><td>none</td><td>6.2 kohm</td></tr>
+<tr><td>1/3</td><td>A</td><td>1.62 kohm</td></tr>
+<tr><td>2/3</td><td>A + B</td><td>0.69 kohm</td></tr>
+<tr><td>Full</td><td>A + B + C</td><td>0 ohm</td></tr>
+</table>
+</div>
+<p>Full is a short circuit between W and M. That is on purpose, the original does the same.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">The board</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 58 43" role="img" aria-label="Top view of the adapter board, 56 by 41 mm" font-family="monospace">
+<rect width="56" height="41" rx="1" fill="#1d6b3a"/>
+<g fill="none" stroke="#7fb2ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.22 26V22.5H40.7V26M20.38 17.8V26M30.54 22.5V26"/></g>
+<g fill="none" stroke="#f0a35e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M15.3 7.64V4.3H34.12L35.62 5.8V26M20.38 4.3V7.64M25.46 4.3V7.64M35.62 22.5H44.28L45.78 24V26M15.3 17.8V26M25.46 17.8V26"/></g>
+<rect x="7.68" y="21.9" width="10.16" height="8.2" fill="none" stroke="#fff" stroke-width=".2"/>
+<rect x="8.71" y="34.4" width="1.5" height="3.2" rx=".75" fill="#fff"/>
+<rect x="15.31" y="34.4" width="1.5" height="3.2" rx=".75" fill="#fff"/>
+<rect x="17.84" y="21.9" width="10.16" height="8.2" fill="none" stroke="#fff" stroke-width=".2"/>
+<rect x="18.87" y="34.4" width="1.5" height="3.2" rx=".75" fill="#fff"/>
+<rect x="25.47" y="34.4" width="1.5" height="3.2" rx=".75" fill="#fff"/>
+<rect x="28.00" y="21.9" width="10.16" height="8.2" fill="none" stroke="#fff" stroke-width=".2"/>
+<rect x="29.03" y="34.4" width="1.5" height="3.2" rx=".75" fill="#fff"/>
+<rect x="35.63" y="34.4" width="1.5" height="3.2" rx=".75" fill="#fff"/>
+<rect x="38.16" y="21.9" width="10.16" height="8.2" fill="none" stroke="#fff" stroke-width=".2"/>
+<rect x="39.19" y="34.4" width="1.5" height="3.2" rx=".75" fill="#fff"/>
+<rect x="45.79" y="34.4" width="1.5" height="3.2" rx=".75" fill="#fff"/>
+<rect x="14.05" y="9.6" width="2.5" height="6.2" fill="#d9c9a3"/><text transform="translate(15.75 12.7) rotate(-90)" text-anchor="middle" font-size="1.45" fill="#222">R2 2K2</text>
+<circle cx="15.3" cy="7.64" r=".9" fill="#ddd"/><circle cx="15.3" cy="7.64" r=".4" fill="#222"/>
+<circle cx="15.3" cy="17.8" r=".9" fill="#ddd"/><circle cx="15.3" cy="17.8" r=".4" fill="#222"/>
+<rect x="19.13" y="9.6" width="2.5" height="6.2" fill="#d9c9a3"/><text transform="translate(20.83 12.7) rotate(-90)" text-anchor="middle" font-size="1.45" fill="#222">R1 6K2</text>
+<circle cx="20.38" cy="7.64" r=".9" fill="#ddd"/><circle cx="20.38" cy="7.64" r=".4" fill="#222"/>
+<circle cx="20.38" cy="17.8" r=".9" fill="#ddd"/><circle cx="20.38" cy="17.8" r=".4" fill="#222"/>
+<rect x="24.21" y="9.6" width="2.5" height="6.2" fill="#d9c9a3"/><text transform="translate(25.91 12.7) rotate(-90)" text-anchor="middle" font-size="1.45" fill="#222">R3 1K2</text>
+<circle cx="25.46" cy="7.64" r=".9" fill="#ddd"/><circle cx="25.46" cy="7.64" r=".4" fill="#222"/>
+<circle cx="25.46" cy="17.8" r=".9" fill="#ddd"/><circle cx="25.46" cy="17.8" r=".4" fill="#222"/>
+<rect x="9.02" y="24.8" width="2.4" height="2.4" fill="#ddd"/><circle cx="10.22" cy="26" r=".6" fill="#222"/>
+<circle cx="15.3" cy="26" r="1.2" fill="#ddd"/><circle cx="15.3" cy="26" r=".6" fill="#222"/>
+<rect x="19.18" y="24.8" width="2.4" height="2.4" fill="#ddd"/><circle cx="20.38" cy="26" r=".6" fill="#222"/>
+<circle cx="25.46" cy="26" r="1.2" fill="#ddd"/><circle cx="25.46" cy="26" r=".6" fill="#222"/>
+<rect x="29.34" y="24.8" width="2.4" height="2.4" fill="#ddd"/><circle cx="30.54" cy="26" r=".6" fill="#222"/>
+<circle cx="35.62" cy="26" r="1.2" fill="#ddd"/><circle cx="35.62" cy="26" r=".6" fill="#222"/>
+<rect x="39.50" y="24.8" width="2.4" height="2.4" fill="#ddd"/><circle cx="40.7" cy="26" r=".6" fill="#222"/>
+<circle cx="45.78" cy="26" r="1.2" fill="#ddd"/><circle cx="45.78" cy="26" r=".6" fill="#222"/>
+<circle cx="3.6" cy="25" r="3" fill="none" stroke="#fff" stroke-width=".2"/><circle cx="3.6" cy="25" r="1.6" fill="#fff"/>
+<circle cx="52.4" cy="25" r="3" fill="none" stroke="#fff" stroke-width=".2"/><circle cx="52.4" cy="25" r="1.6" fill="#fff"/>
+<circle cx="30.9" cy="14.8" r="3" fill="none" stroke="#fff" stroke-width=".2"/><circle cx="30.9" cy="14.8" r="1.6" fill="#fff"/>
+<text x="12.76" y="32.4" text-anchor="middle" font-size="1.6" fill="#fff">A 1/3</text>
+<text x="22.92" y="32.4" text-anchor="middle" font-size="1.6" fill="#fff">B 2/3</text>
+<text x="33.08" y="32.4" text-anchor="middle" font-size="1.6" fill="#fff">C FULL</text>
+<text x="43.24" y="32.4" text-anchor="middle" font-size="1.6" fill="#fff">OUT W M</text>
+</svg>
+<p>Top view, drawn from the design coordinates. Orange is the top copper, blue is the bottom copper (W). Terminal outlines are approximate.</p>
+<p>56 x 41 mm, 2 layers, 1.6 mm thick, 1 mm tracks. Made with KiCad 7. The three round holes are for snap-in supports, the slots at the bottom are for cable ties.</p>
+<div class="wide">
+<table>
+<tr><th>Terminal</th><th>Left pin</th><th>Right pin</th><th>Connects to</th></tr>
+<tr><td>J1</td><td>W</td><td>R2</td><td>switch A, lowest float</td></tr>
+<tr><td>J2</td><td>W</td><td>R3</td><td>switch B, middle float</td></tr>
+<tr><td>J3</td><td>W</td><td>M</td><td>switch C, top float</td></tr>
+<tr><td>J4</td><td>W</td><td>M</td><td>the van, white and brown</td></tr>
+</table>
+</div>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Parts</p>
+<div class="wide">
+<table>
+<tr><td>4</td><td>Terminal block, 2 way, 5.08 mm, Phoenix Contact MKDS 1,5/2-5,08 (1715721)</td></tr>
+<tr><td>1</td><td>R1, 6K2, metal film, 1 %, 1/4 W</td></tr>
+<tr><td>1</td><td>R2, 2K2, same type</td></tr>
+<tr><td>1</td><td>R3, 1K2, same type</td></tr>
+<tr><td>3</td><td>Snap-in support for a 3.18 mm hole, RS 304-130</td></tr>
+<tr><td>4</td><td>Cable tie, 2.5 mm wide</td></tr>
+<tr><td>1</td><td>Sender with 3 floats, one separate reed switch per float</td></tr>
+</table>
+</div>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Putting it together</p>
+<ol>
+<li>Solder the resistors flat on the board, then the terminal blocks.</li>
+<li>Put ferrules on the wires. Hold the terminal block while you tighten the screws.</li>
+<li>Tie each pair of wires down through its two slots.</li>
+<li>Before connecting it to the van, measure between W and M with a multimeter and lift the floats one by one. Compare with the table above.</li>
+<li>Varnish both sides, keeping the terminals clean, or use a sealed box. Moisture is what kills the original.</li>
+</ol>
+<p>If it reads 6.2 kohm with the floats up and 0 ohm with them down, the switches work the other way round. On many senders you can flip the float.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">The connector</p>
+<p>I don't want to cut the cable of the original sender. It ends in a white 2 way housing with the two blades turned 90 degrees from each other. The sender has the male side.</p>
+<p><img src="img/connector-side.jpg" alt="White two way connector of the original sender, seen from the side" width="900" height="421"></p>
+<p><img src="img/connector-front.jpg" alt="Same connector from the front, with the two blades at 90 degrees" width="900" height="506"></p>
+<p>The blades are probably 6.3 mm wide, still to be measured. If you know the exact part, write me!</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Links</p>
+<p><a href="https://www.t4-wiki.de/wiki/Geber_G33_(Wasserstand_Frischwasser)">G33 in the T4-Wiki</a> (German)</p>
+<p>This is a hobby project, build it at your own risk.</p>
+<p>Copyright 2026 Carlos Díaz Cánovas. Licensed under the <a href="LICENSE">CERN-OHL-S v2</a>, an open hardware licence.</p>
+</div>
+
+<hr>
+
+<div class="center email">
+<a href="mailto:carlosdiazcanovas@gmail.com">carlosdiazcanovas@gmail.com</a>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* additions for this page only, main.css is the one from carlosdiazcanovas.net */
+
+.wide {
+    overflow-x: auto;
+}
+
+.description img, .description svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.description svg {
+    width: 560px;
+}
+
+th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.2em 1.2em 0.2em 0;
+}
+
+@media (max-width: 600px) {
+    .description {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+    .description pre {
+        font-size: 0.72em;
+    }
+}
